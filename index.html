@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <title>Шахматы — Главная</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+    :root {
+      --dark: #1a1008;
+      --brown: #8B6914;
+      --brown-light: #c49a3c;
+      --cream: #fdf6e3;
+      --white: #ffffff;
+      --gray: #888;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #1a1008;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(139,105,20,0.07) 0px, rgba(139,105,20,0.07) 1px, transparent 1px, transparent 60px),
+        repeating-linear-gradient(-45deg, rgba(139,105,20,0.07) 0px, rgba(139,105,20,0.07) 1px, transparent 1px, transparent 60px);
+      font-family: 'Lora', Georgia, serif;
+      color: #1a1008;
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(135deg, #1a1008 0%, #3b2007 50%, #1a1008 100%);
+      border-bottom: 3px solid var(--brown);
+      padding: 18px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--brown-light);
+      letter-spacing: 2px;
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+    }
+
+    nav a {
+      display: inline-block;
+      background: transparent;
+      color: var(--cream);
+      border: 2px solid var(--brown);
+      padding: 8px 20px;
+      font-size: 15px;
+      cursor: pointer;
+      border-radius: 4px;
+      font-family: 'Lora', serif;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    nav a:hover, nav a.active {
+      background: var(--brown);
+      color: white;
+    }
+
+    /* MARQUEE */
+    .marquee-bar {
+      background: var(--brown);
+      color: white;
+      padding: 7px 0;
+      font-size: 15px;
+      font-family: 'Lora', serif;
+      letter-spacing: 1px;
+      overflow: hidden;
+    }
+
+    .marquee-bar marquee {
+      display: block;
+    }
+
+    /* MAIN CONTENT */
+    .container {
+      max-width: 820px;
+      margin: 40px auto;
+      background: var(--cream);
+      border-radius: 12px;
+      padding: 40px 50px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+      border: 2px solid var(--brown);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      color: var(--dark);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      color: var(--brown);
+      margin: 32px 0 14px;
+      border-bottom: 2px solid var(--brown-light);
+      padding-bottom: 6px;
+    }
+
+    .intro {
+      text-align: center;
+      color: var(--gray);
+      font-style: italic;
+      font-size: 17px;
+      margin-bottom: 24px;
+    }
+
+    /* FORMAT DEMO */
+    .format-demo {
+      background: #fff8e8;
+      border-left: 4px solid var(--brown);
+      padding: 16px 20px;
+      margin: 16px 0;
+      font-size: 16px;
+      line-height: 2;
+      border-radius: 0 8px 8px 0;
+    }
+
+    /* IMAGE */
+    .chess-img {
+      display: block;
+      width: 100%;
+      max-width: 460px;
+      margin: 20px auto;
+      border: 4px solid var(--brown);
+      border-radius: 8px;
+    }
+
+    /* LISTS */
+    ol, ul {
+      margin-left: 28px;
+      font-size: 16px;
+      line-height: 2.2;
+    }
+
+    ol { list-style-type: decimal; }
+    ul { list-style-type: disc; }
+
+    /* NESTED LIST */
+    ol.roman { list-style-type: upper-roman; }
+    ol.roman li ul { list-style-type: square; margin-left: 22px; }
+
+    /* TABLE */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+      font-size: 15px;
+    }
+
+    th {
+      background: var(--brown);
+      color: white;
+      padding: 10px 14px;
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      border: 1px solid #d4b87a;
+      padding: 9px 14px;
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td { background: #fff8e8; }
+    tr:nth-child(odd) td { background: white; }
+
+    .td-center { text-align: center; font-size: 22px; }
+
+    /* MEDIA */
+    video, audio {
+      display: block;
+      margin: 16px auto;
+      max-width: 100%;
+      border-radius: 8px;
+      border: 2px solid var(--brown);
+    }
+
+    /* FOOTER */
+    footer {
+      background: linear-gradient(135deg, #1a1008, #3b2007);
+      border-top: 3px solid var(--brown);
+      color: var(--cream);
+      text-align: center;
+      padding: 18px;
+      font-size: 14px;
+      font-family: 'Lora', serif;
+    }
+
+    footer span { color: var(--brown-light); font-weight: 600; }
+
+    /* SCRIPT DEMO */
+    .script-box {
+      background: #fff8e8;
+      border: 2px dashed var(--brown);
+      border-radius: 8px;
+      padding: 18px 22px;
+      text-align: center;
+      margin: 16px 0;
+    }
+
+    .script-box button {
+      background: var(--brown);
+      color: white;
+      border: none;
+      padding: 10px 28px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 6px;
+      font-family: 'Lora', serif;
+      margin-top: 10px;
+      transition: background 0.2s;
+    }
+
+    .script-box button:hover { background: #6b4f10; }
+    #scriptResult { margin-top: 12px; font-size: 16px; font-weight: 600; color: var(--brown); min-height: 24px; }
+  </style>
+</head>
+<body>
+
+<!-- HEADER (задание 4 — header, footer, div) -->
+<header>
+  <a class="logo" href="index.html">♔ Шахматы</a>
+  <nav>
+    <a href="index.html" class="active">Главная</a>
+    <a href="history.html">История</a>
+    <a href="figures.html">Фигуры</a>
+  </nav>
+</header>
+
+<!-- БЕГУЩАЯ СТРОКА (задание 1.2) -->
+<div class="marquee-bar">
+  <marquee behavior="scroll" direction="left">
+    ♔ Добро пожаловать на сайт о шахматах! &nbsp;&nbsp;&nbsp; ♕ Шахматы — игра королей! &nbsp;&nbsp;&nbsp; ♖ Играй, учись, побеждай! &nbsp;&nbsp;&nbsp; ♘ Chess is life! &nbsp;&nbsp;&nbsp;
+  </marquee>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+  <!-- ЗАГОЛОВОК h1 (задание 1) -->
+  <h1>♟ Шахматы</h1>
+  <p class="intro">Добро пожаловать на мой сайт про шахматы!</p>
+
+  <!-- ФОРМАТИРОВАНИЕ ШРИФТА (задание 1.1) -->
+  <h2>О шахматах</h2>
+  <div class="format-demo">
+    <b>Шахматы</b> — одна из древнейших логических игр в мире.<br>
+    <i>Искусство игры требует терпения и стратегического мышления.</i><br>
+    <u>Шахматы развивают интеллект и память.</u><br>
+    <span style="font-size:20px;">Большой текст</span> &nbsp;|&nbsp;
+    <span style="font-size:12px;">Маленький текст</span><br>
+    <span style="color:#8B6914; font-weight:bold;">Золотой цвет</span> &nbsp;|&nbsp;
+    <span style="color:#c0392b;">Красный цвет</span> &nbsp;|&nbsp;
+    <span style="color:#2471a3;">Синий цвет</span>
+  </div>
+
+  <!-- ИЗОБРАЖЕНИЕ (задание 6) -->
+  <img class="chess-img" src="chessboard-with-numbers-2.jpg" alt="Шахматная доска">
+
+  <!-- НУМЕРОВАННЫЙ СПИСОК (задание 2) -->
+  <h2>Основные правила</h2>
+  <ol>
+    <li>Белые всегда ходят первыми</li>
+    <li>Цель игры — поставить мат королю соперника</li>
+    <li>Каждая фигура ходит по своим правилам</li>
+    <li>Если король под угрозой — это шах</li>
+    <li>Нельзя делать ход, после которого твой король под шахом</li>
+  </ol>
+
+  <!-- ВЛОЖЕННЫЕ СПИСКИ с римской нумерацией (задание 2.1) -->
+  <h2>Этапы партии</h2>
+  <ol class="roman">
+    <li>Дебют
+      <ul>
+        <li>■ Контроль центра</li>
+        <li>■ Развитие фигур</li>
+        <li>■ Безопасность короля</li>
+      </ul>
+    </li>
+    <li>Миттельшпиль
+      <ul>
+        <li>■ Атака и защита</li>
+        <li>■ Комбинации и тактика</li>
+      </ul>
+    </li>
+    <li>Эндшпиль
+      <ul>
+        <li>■ Активизация короля</li>
+        <li>■ Проведение пешки в ферзи</li>
+      </ul>
+    </li>
+  </ol>
+
+  <!-- ТАБЛИЦА (задание 3) -->
+  <h2>Фигуры и их ценность</h2>
+  <table>
+    <tr>
+      <th>Фигура</th>
+      <th>Символ</th>
+      <th colspan="2">Особенности <!-- объединение ячеек (задание 3.1) --></th>
+    </tr>
+    <tr>
+      <td>Король</td>
+      <td class="td-center">♔</td>
+      <td>Ходит на 1 клетку в любую сторону</td>
+      <td>Самая важная фигура</td>
+    </tr>
+    <tr>
+      <td>Ферзь</td>
+      <td class="td-center">♕</td>
+      <td>Ходит на любое расстояние по прямой и диагонали</td>
+      <td>Самая сильная фигура</td>
+    </tr>
+    <tr>
+      <td>Ладья</td>
+      <td class="td-center">♖</td>
+      <td colspan="2">Ходит по горизонтали и вертикали на любое расстояние</td>
+    </tr>
+    <tr>
+      <td>Слон</td>
+      <td class="td-center">♗</td>
+      <td colspan="2">Ходит по диагонали на любое расстояние</td>
+    </tr>
+    <tr>
+      <td>Конь</td>
+      <td class="td-center">♘</td>
+      <td colspan="2">Ходит буквой Г, перепрыгивает фигуры</td>
+    </tr>
+    <tr>
+      <td>Пешка</td>
+      <td class="td-center">♙</td>
+      <td>Ходит вперёд, бьёт по диагонали</td>
+      <td>Может стать ферзём</td>
+    </tr>
+  </table>
+
+
+
+  <!-- СКРИПТ (задание 7) -->
+  <h2>Викторина</h2>
+  <div class="script-box">
+    <p>Нажмите кнопку, чтобы получить случайный шахматный совет!</p>
+    <button onclick="showTip()">Получить совет ♟</button>
+    <div id="scriptResult"></div>
+  </div>
+
+  <!-- ГИПЕРССЫЛКИ (задание 8) -->
+  <h2>Полезные ссылки</h2>
+  <ul>
+    <li><a href="https://www.chess.com" target="_blank">Chess.com — играть онлайн</a></li>
+    <li><a href="https://lichess.org" target="_blank">Lichess — бесплатная платформа</a></li>
+    <li><a href="https://ru.wikipedia.org/wiki/Шахматы" target="_blank">Wikipedia — История шахмат</a></li>
+    <li><a href="https://www.chess.com/learn-how-to-play-chess" target="_blank">Научиться играть в шахматы</a></li>
+  </ul>
+
+  <!-- ПЕРЕХОДЫ МЕЖДУ СТРАНИЦАМИ (задание 8.1) -->
+  <h2>Разделы сайта</h2>
+  <ul>
+    <li><a href="index.html">🏠 Главная страница</a></li>
+    <li><a href="history.html">📜 История шахмат</a></li>
+    <li><a href="figures.html">♟ Шахматные фигуры</a></li>
+  </ul>
+
+</div>
+
+<!-- FOOTER (задание 4) -->
+<footer>
+  <p>Сайт сделан <span>Нышанбай Жанболатом</span> &nbsp;|&nbsp; 2026</p>
+</footer>
+
+<!-- СКРИПТ JavaScript (задание 7) -->
+<script>
+  const tips = [
+    "♟ Контролируй центр доски с первых ходов!",
+    "♗ Развивай фигуры быстро в дебюте.",
+    "♔ Сделай рокировку раньше — защити короля!",
+    "♕ Не выводи ферзя слишком рано.",
+    "♘ Конь на краю доски — плохой конь!",
+    "♖ Соединяй ладьи для мощной атаки.",
+    "♙ Думай на несколько ходов вперёд.",
+    "♗ Слоны сильны в открытых позициях.",
+  ];
+
+  function showTip() {
+    const idx = Math.floor(Math.random() * tips.length);
+    document.getElementById('scriptResult').textContent = tips[idx];
+  }
+</script>
+
+</body>
+</html>

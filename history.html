@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <title>Шахматы — История</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+    :root {
+      --dark: #1a1008;
+      --brown: #8B6914;
+      --brown-light: #c49a3c;
+      --cream: #fdf6e3;
+      --white: #ffffff;
+      --gray: #888;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #1a1008;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(139,105,20,0.07) 0px, rgba(139,105,20,0.07) 1px, transparent 1px, transparent 60px),
+        repeating-linear-gradient(-45deg, rgba(139,105,20,0.07) 0px, rgba(139,105,20,0.07) 1px, transparent 1px, transparent 60px);
+      font-family: 'Lora', Georgia, serif;
+      color: #1a1008;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a1008 0%, #3b2007 50%, #1a1008 100%);
+      border-bottom: 3px solid var(--brown);
+      padding: 18px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--brown-light);
+      letter-spacing: 2px;
+      text-decoration: none;
+    }
+
+    nav { display: flex; gap: 10px; }
+
+    nav a {
+      display: inline-block;
+      background: transparent;
+      color: var(--cream);
+      border: 2px solid var(--brown);
+      padding: 8px 20px;
+      font-size: 15px;
+      cursor: pointer;
+      border-radius: 4px;
+      font-family: 'Lora', serif;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    nav a:hover, nav a.active { background: var(--brown); color: white; }
+
+    .marquee-bar {
+      background: var(--brown);
+      color: white;
+      padding: 7px 0;
+      font-size: 15px;
+      font-family: 'Lora', serif;
+      letter-spacing: 1px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 40px auto;
+      background: var(--cream);
+      border-radius: 12px;
+      padding: 40px 50px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+      border: 2px solid var(--brown);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      color: var(--dark);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      color: var(--brown);
+      margin: 32px 0 14px;
+      border-bottom: 2px solid var(--brown-light);
+      padding-bottom: 6px;
+    }
+
+    .intro {
+      text-align: center;
+      color: var(--gray);
+      font-style: italic;
+      font-size: 17px;
+      margin-bottom: 24px;
+    }
+
+    .format-demo {
+      background: #fff8e8;
+      border-left: 4px solid var(--brown);
+      padding: 16px 20px;
+      margin: 16px 0;
+      font-size: 16px;
+      line-height: 2.2;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .chess-img {
+      display: block;
+      width: 100%;
+      max-width: 460px;
+      margin: 20px auto;
+      border: 4px solid var(--brown);
+      border-radius: 8px;
+    }
+
+    ol, ul { margin-left: 28px; font-size: 16px; line-height: 2.2; }
+    ol { list-style-type: decimal; }
+    ul { list-style-type: disc; }
+    ol.roman { list-style-type: upper-roman; }
+    ol.roman li ul { list-style-type: square; margin-left: 22px; }
+
+    table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 15px; }
+    th { background: var(--brown); color: white; padding: 10px 14px; font-family: 'Playfair Display', serif; }
+    td { border: 1px solid #d4b87a; padding: 9px 14px; vertical-align: top; }
+    tr:nth-child(even) td { background: #fff8e8; }
+    tr:nth-child(odd) td { background: white; }
+
+    a { color: var(--brown); }
+    a:hover { color: var(--dark); }
+
+    footer {
+      background: linear-gradient(135deg, #1a1008, #3b2007);
+      border-top: 3px solid var(--brown);
+      color: var(--cream);
+      text-align: center;
+      padding: 18px;
+      font-size: 14px;
+      font-family: 'Lora', serif;
+    }
+    footer span { color: var(--brown-light); font-weight: 600; }
+
+    .script-box {
+      background: #fff8e8;
+      border: 2px dashed var(--brown);
+      border-radius: 8px;
+      padding: 18px 22px;
+      text-align: center;
+      margin: 16px 0;
+    }
+    .script-box button {
+      background: var(--brown);
+      color: white;
+      border: none;
+      padding: 10px 28px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 6px;
+      font-family: 'Lora', serif;
+      margin-top: 10px;
+      transition: background 0.2s;
+    }
+    .script-box button:hover { background: #6b4f10; }
+    #yearResult { margin-top: 12px; font-size: 16px; font-weight: 600; color: var(--brown); min-height: 24px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="index.html">♔ Шахматы</a>
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="history.html" class="active">История</a>
+    <a href="figures.html">Фигуры</a>
+  </nav>
+</header>
+
+<div class="marquee-bar">
+  <marquee behavior="scroll" direction="left">
+    📜 История шахмат насчитывает более 1500 лет! &nbsp;&nbsp;&nbsp; Шахматы зародились в Индии. &nbsp;&nbsp;&nbsp; Первый чемпион мира — Вильгельм Стейниц (1886) &nbsp;&nbsp;&nbsp;
+  </marquee>
+</div>
+
+<div class="container">
+
+  <h1>📜 История шахмат</h1>
+  <p class="intro">Путешествие через тысячелетия великой игры</p>
+
+  <!-- ФОРМАТИРОВАНИЕ ШРИФТА (задание 1.1) -->
+  <h2>Происхождение игры</h2>
+  <div class="format-demo">
+    <b>Шахматы</b> зародились в <b>Индии</b> около VI века нашей эры.<br>
+    <i>Первоначальная игра называлась «Чатуранга» и отражала армию.</i><br>
+    <u>Из Индии игра распространилась в Персию, затем в арабский мир.</u><br>
+    <span style="font-size:20px; color:#8B6914; font-weight:bold;">В Европу шахматы пришли через мавров в IX–X веке.</span><br>
+    <span style="font-size:13px; color:#888;">Современные правила сформировались в XV–XVI веках в Испании и Италии.</span>
+  </div>
+
+  <!-- ИЗОБРАЖЕНИЕ -->
+  <img class="chess-img" src="chaturanga-1.jpg" alt="Старинные шахматы">
+
+  <!-- ВЛОЖЕННЫЕ СПИСКИ (задание 2.1) -->
+  <h2>История по эпохам</h2>
+  <ol class="roman">
+    <li>Древняя эпоха (VI–X вв.)
+      <ul>
+        <li>■ Чатуранга в Индии (~550 г.)</li>
+        <li>■ Шатрандж в Персии (~600 г.)</li>
+        <li>■ Распространение в Китае и Японии</li>
+      </ul>
+    </li>
+    <li>Средние века (X–XV вв.)
+      <ul>
+        <li>■ Распространение в Европе через арабов</li>
+        <li>■ Шахматы при королевских дворах</li>
+        <li>■ Появление ферзя и слона</li>
+      </ul>
+    </li>
+    <li>Новое время (XVI–XIX вв.)
+      <ul>
+        <li>■ Первые шахматные книги</li>
+        <li>■ Кофейни как шахматные клубы</li>
+        <li>■ Первый официальный чемпионат (1886)</li>
+      </ul>
+    </li>
+    <li>Современность (XX–XXI вв.)
+      <ul>
+        <li>■ Компьютеры против людей</li>
+        <li>■ Онлайн-шахматы и стриминг</li>
+        <li>■ ИИ превзошёл человека в 1997 году</li>
+      </ul>
+    </li>
+  </ol>
+
+  <!-- ТАБЛИЦА (задание 3) -->
+  <h2>Чемпионы мира по шахматам</h2>
+  <table>
+    <tr>
+      <th>Чемпион</th>
+      <th>Страна</th>
+      <th colspan="2">Годы чемпионства</th>
+    </tr>
+    <tr>
+      <td>Вильгельм Стейниц</td>
+      <td>Австрия</td>
+      <td>1886</td>
+      <td>1894</td>
+    </tr>
+    <tr>
+      <td>Эмануил Ласкер</td>
+      <td>Германия</td>
+      <td>1894</td>
+      <td>1921</td>
+    </tr>
+    <tr>
+      <td>Хосе Рауль Капабланка</td>
+      <td>Куба</td>
+      <td>1921</td>
+      <td>1927</td>
+    </tr>
+    <tr>
+      <td>Гарри Каспаров</td>
+      <td>СССР/Россия</td>
+      <td colspan="2">1985 — 2000</td>
+    </tr>
+    <tr>
+      <td>Магнус Карлсен</td>
+      <td>Норвегия</td>
+      <td colspan="2">2013 — 2023</td>
+    </tr>
+  </table>
+
+  <!-- ССЫЛКИ (задание 8) -->
+  <h2>Источники</h2>
+  <ul>
+    <li><a href="https://ru.wikipedia.org/wiki/История_шахмат" target="_blank">Wikipedia — История шахмат</a></li>
+    <li><a href="https://www.chess.com/article/view/history-of-chess" target="_blank">Chess.com — История игры (англ.)</a></li>
+  </ul>
+
+  <!-- ПЕРЕХОДЫ (задание 8.1) -->
+  <h2>Другие страницы</h2>
+  <ul>
+    <li><a href="index.html">🏠 Вернуться на главную</a></li>
+    <li><a href="figures.html">♟ Перейти к фигурам</a></li>
+  </ul>
+
+</div>
+
+<footer>
+  <p>Сайт сделан <span>Нышанбай Жанболатом</span> &nbsp;|&nbsp; 2026</p>
+</footer>
+
+<script>
+  const facts = [
+    "♟ В 1997 году компьютер Deep Blue победил Гарри Каспарова!",
+    "♔ Слово 'шах' происходит от персидского 'шах' — король.",
+    "♕ Слово 'мат' — от арабского 'мата' — умер.",
+    "♖ В шахматах больше возможных партий, чем атомов во Вселенной!",
+    "♗ Самая длинная возможная партия — 5949 ходов.",
+    "♘ Первая компьютерная шахматная программа создана в 1951 году.",
+    "♙ Магнус Карлсен стал гроссмейстером в 13 лет.",
+  ];
+
+  function showFact() {
+    const idx = Math.floor(Math.random() * facts.length);
+    document.getElementById('yearResult').textContent = facts[idx];
+  }
+</script>
+
+</body>
+</html>
